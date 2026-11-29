@@ -1150,15 +1150,13 @@ mod tests {
 
         #[cfg(unix)]
         fn fake_ffmpeg(dir: &Path, fail: bool) -> PathBuf {
-            use std::os::unix::fs::PermissionsExt;
             let script = dir.join("ffmpeg");
             let body = if fail {
                 "#!/bin/sh\necho Invalid data found when processing input >&2\nexit 1\n".to_string()
             } else {
                 "#!/bin/sh\necho \"$@\" > \"$(dirname \"$0\")/args.txt\"\nfor last; do :; done\necho video > \"$last\"\n".to_string()
             };
-            fs::write(&script, body).unwrap();
-            fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
+            crate::test_script::write(&script, &body);
             script
         }
 

@@ -104,6 +104,9 @@ pub mod settings;
 pub mod state;
 pub mod store;
 pub mod system;
+#[cfg(test)]
+#[cfg(unix)]
+mod test_script;
 pub mod themes;
 pub mod tool;
 pub mod torrent;
