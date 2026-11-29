@@ -64,23 +64,28 @@ under [Build](building.md#build), run this from this folder:
 That builds the programs if needed, registers UDM with Chrome, Edge and
 Firefox, and adds **UDM** to the Start menu.
 
-Either way, add the extension to the browser once. It is not in the Chrome
-Web Store or on Firefox Add-ons yet. Once it is listed there, this page links
-to it and installing it from the store takes the place of the steps below;
-UDM then lets in both the store's copy and the one loaded by hand. Until then,
-load it by hand:
+Either way, add the extension to the browser once. In Chrome, Edge, Brave,
+Vivaldi and Opera, add it from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/hconlamkhngnmajjjlfjbdpmamgjkhka)
+(Setup's last page opens it). Edge asks you to allow extensions from other
+stores first, and Opera needs its Install Chrome Extensions add-on. The store
+updates the extension by itself. Firefox has no listing yet: see
+[Firefox](#firefox).
+
+To work on the extension, or in a Chromium browser the store does not serve,
+load the copy that comes with UDM by hand instead. UDM lets in both this copy
+and the store's; if you have both, remove one on the extensions page.
 
 1. Open `chrome://extensions` (or `edge://extensions`) and turn on
    **Developer mode**.
 2. Click **Load unpacked** and choose the `extension` folder inside the
-   install folder (Setup's last page shows it and can open it), or
-   `extension/chromium` in this checkout. In UDM, **Options > Browser
-   capture > Open extension folder** opens it on every system, and **Open
-   Firefox extension folder** opens the `firefox` one.
+   install folder, or `extension/chromium` in this checkout. In UDM,
+   **Options > Browser capture > Open extension folder** opens it on every
+   system, and **Open Firefox extension folder** opens the `firefox` one.
 3. Check that its ID reads `epmjakacaejhdhldkpbjnakhfmjjbhfm`. The manifest
    carries a fixed public key, so the ID is the same on every machine.
 
-After updating, reload the extension on the extensions page. What it does
+After updating UDM, reload a copy loaded by hand on the extensions page. What it does
 with each permission, and that nothing it reads leaves your computer, is in
 its [privacy policy](privacy.md). It asks for
 `webRequest` (to send downloads started by a form as the same POST, to send
@@ -206,7 +211,7 @@ mark macOS puts on files downloaded from the internet:
 xattr -dr com.apple.quarantine /Applications/UDM.app
 ```
 
-The extension folders are inside
+To load the extension by hand, its folders are inside
 the app: in Finder, right-click UDM, **Show Package Contents**, then
 `Contents/Resources/extension` (Chrome, Edge, Brave) or
 `Contents/Resources/firefox`. In Chrome's **Load unpacked** dialog,
@@ -236,8 +241,8 @@ as `~/.config/google-chrome/NativeMessagingHosts` or
 AppImage moves, UDM points the browsers at its new place the next time it
 runs.
 
-Then load the extension as described for Windows above, from the folder for
-your system.
+Then add the extension from the Chrome Web Store, as described for Windows
+above, or load it by hand from the folder for your system.
 
 ## Firefox
 

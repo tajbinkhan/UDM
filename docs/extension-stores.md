@@ -2,8 +2,12 @@
 
 For maintainers. This is how UDM's browser extension gets listed in the
 Chrome Web Store and on Firefox Add-ons (addons.mozilla.org, AMO), and what
-changes in the repository once it is. Until then users load it by hand
-([Install](install.md)), and in Firefox only until Firefox closes (#248).
+changes in the repository once it is. The Chrome Web Store lists it as
+`hconlamkhngnmajjjlfjbdpmamgjkhka`, at
+<https://chromewebstore.google.com/detail/hconlamkhngnmajjjlfjbdpmamgjkhka>,
+and the steps in [After the listing](#after-the-listing) are done for it.
+Firefox Add-ons does not list it yet, so Firefox users load it by hand
+([Install](install.md#firefox)), and it stays only until Firefox closes (#248).
 
 ## What the repository already does
 

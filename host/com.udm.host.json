@@ -4,6 +4,7 @@
     "type": "stdio",
     "path": "REPLACED_BY_INSTALL_SCRIPT",
     "allowed_origins": [
-        "chrome-extension://epmjakacaejhdhldkpbjnakhfmjjbhfm/"
+        "chrome-extension://epmjakacaejhdhldkpbjnakhfmjjbhfm/",
+        "chrome-extension://hconlamkhngnmajjjlfjbdpmamgjkhka/"
     ]
 }

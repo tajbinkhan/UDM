@@ -3,10 +3,10 @@
 Let Chrome, Edge, Brave, Vivaldi, Opera or Firefox hand their downloads to UDM, cookies and all, so
 files behind a sign-in work too.
 
-1. **Add the extension to the browser once.** It is not in the browsers' stores yet, so you load it
-   by hand: [Chrome, Edge, Brave, Vivaldi and Opera](../install.md#windows) (the same steps on
-   [macOS and Linux](../install.md#browsers-on-macos-and-linux)), or
-   [Firefox](../install.md#firefox). Setup on Windows, and UDM's first start on macOS and Linux,
+1. **Add the extension to the browser once.** In Chrome, Edge, Brave, Vivaldi and Opera, add it
+   from the [Chrome Web Store](https://chromewebstore.google.com/detail/hconlamkhngnmajjjlfjbdpmamgjkhka)
+   ([more](../install.md#windows)). Firefox has no listing yet, so you load it by hand
+   ([Firefox](../install.md#firefox)). Setup on Windows, and UDM's first start on macOS and Linux,
    tell the browsers where UDM is.
 2. **Check that it is connected.** Start UDM, then click UDM's icon in the browser's toolbar (pin
    it from the browser's extensions menu if you do not see it). The popup should say *Connected.

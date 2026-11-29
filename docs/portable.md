@@ -55,7 +55,9 @@ browser keeps a note of that folder until you remove the extension.
 1. Unpack the zip, for example onto a USB stick.
 2. Start `target\release\udm-gui.exe`. UDM registers with Chrome,
    Edge, Firefox and the other browsers it finds.
-3. Load the extension once from the copy's `extension` folder (Firefox: the
+3. Add the extension once from the
+   [Chrome Web Store](https://chromewebstore.google.com/detail/hconlamkhngnmajjjlfjbdpmamgjkhka),
+   or load it by hand from the copy's `extension` folder (Firefox: the
    `firefox` folder), as [Install](install.md#windows) describes.
 
 `install-host.ps1` also works in a portable copy: it writes the manifests into
