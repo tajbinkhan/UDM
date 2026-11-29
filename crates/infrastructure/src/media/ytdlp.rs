@@ -999,12 +999,10 @@ mod tests {
     /// A fake yt-dlp: a script that prints canned JSON, or sleeps.
     #[cfg(unix)]
     fn fake_yt_dlp(name: &str, body: &str) -> PathBuf {
-        use std::os::unix::fs::PermissionsExt as _;
         let dir = std::env::temp_dir().join(format!("udm_fake_ytdlp_{}_{name}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("yt-dlp");
-        std::fs::write(&path, format!("#!/bin/sh\n{body}\n")).unwrap();
-        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        crate::test_script::write(&path, &format!("#!/bin/sh\n{body}\n"));
         path
     }
 

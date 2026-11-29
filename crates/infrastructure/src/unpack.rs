@@ -919,15 +919,13 @@ mod tests {
     /// on the command line, which it writes to `args.txt`.
     #[cfg(unix)]
     fn fake_7z(dir: &Path, listing: &str, extract: &str) -> PathBuf {
-        use std::os::unix::fs::PermissionsExt;
         let script = dir.join("7z");
         let body = format!(
             "#!/bin/sh\necho \"$@\" >> '{args}'\nif [ \"$1\" = l ]; then\ncat <<'EOF'\n{listing}\nEOF\nexit 0\nfi\n\
              read -r pw\nfor a in \"$@\"; do case \"$a\" in -o*) out=\"${{a#-o}}\";; esac; done\n{extract}\n",
             args = dir.join("args.txt").display(),
         );
-        fs::write(&script, body).unwrap();
-        fs::set_permissions(&script, fs::Permissions::from_mode(0o755)).unwrap();
+        crate::test_script::write(&script, &body);
         script
     }
 

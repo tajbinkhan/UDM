@@ -378,12 +378,10 @@ mod tests {
     /// sleeps.
     #[cfg(unix)]
     fn fake(name: &str, body: &str) -> PathBuf {
-        use std::os::unix::fs::PermissionsExt as _;
         let dir = std::env::temp_dir().join(format!("udm_fake_gallerydl_{}_{name}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let path = dir.join("gallery-dl");
-        std::fs::write(&path, format!("#!/bin/sh\n{body}\n")).unwrap();
-        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+        crate::test_script::write(&path, &format!("#!/bin/sh\n{body}\n"));
         path
     }
 
