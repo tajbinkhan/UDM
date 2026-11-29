@@ -16,11 +16,13 @@
 ; extension\chromium\manifest.json.
 #define ExtensionId "epmjakacaejhdhldkpbjnakhfmjjbhfm"
 ; Every Chromium extension ID the host lets in, separated by spaces: the
-; unpacked one, then the ones the stores give their copies. To add the
-; Chrome Web Store's, write: #define ChromiumIds ExtensionId + " <its ID>"
-; It must match CHROMIUM_EXTENSION_IDS in crates\infrastructure\src\browsers.rs,
-; which a test there checks (docs\extension-stores.md).
+; unpacked one, then the ones the stores give their copies (the Chrome Web
+; Store's is the second). It must match CHROMIUM_EXTENSION_IDS in
+; crates\infrastructure\src\browsers.rs, which a test there checks
+; (docs\extension-stores.md).
 #define ChromiumIds ExtensionId + " hconlamkhngnmajjjlfjbdpmamgjkhka"
+; The extension's page in the Chrome Web Store.
+#define ChromeStore "https://chromewebstore.google.com/detail/hconlamkhngnmajjjlfjbdpmamgjkhka"
 ; From extension\firefox.json.
 #define FirefoxId "udm@udm.local"
 #define Root "..\.."
@@ -106,6 +108,7 @@ Name: "{autodesktop}\UDM"; Filename: "{app}\udm-gui.exe"; WorkingDir: "{app}"; I
 Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; StatusMsg: "Installing the Microsoft Edge WebView2 runtime..."; Flags: waituntilterminated; Check: NeedsWebView2
 Filename: "{app}\udm-gui.exe"; Description: "{cm:LaunchProgram,UDM}"; Flags: nowait postinstall skipifsilent
 Filename: "{app}\extension"; Description: "Open the extension folder, to load it in the browser"; Flags: shellexec nowait postinstall skipifsilent unchecked; Check: LoadsByHand
+Filename: "{#ChromeStore}"; Description: "Open UDM's extension in the Chrome Web Store"; Flags: shellexec nowait postinstall skipifsilent; Check: not LoadsByHand
 
 [InstallDelete]
 ; The shortcuts of UDM's earlier names, Pullbay (0.4) and UIDM (up to 0.3.3).
@@ -128,7 +131,7 @@ const
   { The extension's pages in the Chrome Web Store and on Firefox Add-ons,
     once it is listed there (docs\extension-stores.md). While one is empty,
     the last page says how to load that copy by hand. }
-  ChromeStorePage = '';
+  ChromeStorePage = '{#ChromeStore}';
   FirefoxStorePage = '';
 
 var

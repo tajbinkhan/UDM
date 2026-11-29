@@ -143,7 +143,9 @@ if (-not $NoShortcut) {
 }
 
 Write-Host ""
-Write-Host "Next: load the extension once."
+Write-Host "Next: add the extension once. In Chrome or Edge, add it from the Chrome Web Store:"
+Write-Host "  https://chromewebstore.google.com/detail/hconlamkhngnmajjjlfjbdpmamgjkhka"
+Write-Host "To run this checkout's extension instead, while working on it:"
 Write-Host "  1. Open chrome://extensions (or edge://extensions) and turn on Developer mode."
 Write-Host "  2. Click 'Load unpacked' and choose $chromiumExtension."
 Write-Host "  3. Its ID should read $($ExtensionId[0])."

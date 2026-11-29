@@ -117,8 +117,10 @@ On the [Releases page](https://github.com/tajbinkhan/UDM/releases/latest), pick 
 > Settings > Privacy & Security**. On macOS 14 and earlier, Control-click UDM in Applications and
 > choose **Open**. [Installing on macOS](docs/install.md#macos) has the details.
 
-Then add the browser extension once: [Chrome, Edge, Brave, Vivaldi and Opera](docs/install.md#windows),
-[Firefox](docs/install.md#firefox) or [Safari](docs/install.md#safari). On macOS and Linux, UDM
+Then add the browser extension once: from the
+[Chrome Web Store](https://chromewebstore.google.com/detail/hconlamkhngnmajjjlfjbdpmamgjkhka) for Chrome,
+Edge, Brave, Vivaldi and Opera ([more](docs/install.md#windows)), or by hand for
+[Firefox](docs/install.md#firefox) and [Safari](docs/install.md#safari). On macOS and Linux, UDM
 connects itself to every browser it finds the first time it runs.
 
 ### On Linux
@@ -327,9 +329,9 @@ been run on a real Mac, so parts of it may not work. If you try it, please
 [open an issue](https://github.com/tajbinkhan/UDM/issues) for anything that goes wrong.
 
 - **Not yet**: code signing (see the [code signing policy](#code-signing-policy)), and the
-  extension's listings in the Chrome Web Store and on Firefox Add-ons. For now you load the
-  extension by hand; in Firefox it stays loaded only until Firefox closes. The Safari extension
-  is built but has not been run in Safari yet.
+  extension's listing on Firefox Add-ons. For now you load it in Firefox by hand, and it stays
+  loaded only until Firefox closes. The Safari extension is built but has not been run in Safari
+  yet.
 - **Translations**: 20 besides English. Most were made by machine and wait for a native
   speaker's review ([help translate](docs/translating.md)).
 - **What's missing or different** on each system: [Known gaps](docs/known-gaps.md).
