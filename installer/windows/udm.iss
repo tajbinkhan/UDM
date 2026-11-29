@@ -20,7 +20,7 @@
 ; Chrome Web Store's, write: #define ChromiumIds ExtensionId + " <its ID>"
 ; It must match CHROMIUM_EXTENSION_IDS in crates\infrastructure\src\browsers.rs,
 ; which a test there checks (docs\extension-stores.md).
-#define ChromiumIds ExtensionId
+#define ChromiumIds ExtensionId + " hconlamkhngnmajjjlfjbdpmamgjkhka"
 ; From extension\firefox.json.
 #define FirefoxId "udm@udm.local"
 #define Root "..\.."

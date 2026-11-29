@@ -25,7 +25,7 @@
 # there, so this script is only needed to register again or to -Uninstall.
 
 param(
-    [string[]]$ExtensionId = @("epmjakacaejhdhldkpbjnakhfmjjbhfm"),
+    [string[]]$ExtensionId = @("epmjakacaejhdhldkpbjnakhfmjjbhfm", "hconlamkhngnmajjjlfjbdpmamgjkhka"),
     [string]$FirefoxId = "udm@udm.local",
     [switch]$NoShortcut,
     [switch]$Uninstall

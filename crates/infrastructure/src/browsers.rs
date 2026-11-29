@@ -29,7 +29,7 @@ pub const HOST_NAME: &str = "com.udm.host";
 /// an ID of its own: add the Chrome Web Store's (and any other store's)
 /// after it, here and in the files `every_file_lets_in_the_same_extensions`
 /// names (`docs/extension-stores.md`).
-pub const CHROMIUM_EXTENSION_IDS: &[&str] = &["epmjakacaejhdhldkpbjnakhfmjjbhfm"];
+pub const CHROMIUM_EXTENSION_IDS: &[&str] = &["epmjakacaejhdhldkpbjnakhfmjjbhfm", "hconlamkhngnmajjjlfjbdpmamgjkhka"];
 /// The Firefox extension's ID, from `extension/firefox.json`. addons.mozilla.org
 /// keeps the ID the manifest gives, so the signed copy has it too.
 pub const FIREFOX_EXTENSION_ID: &str = "udm@udm.local";
