@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://www.supportkori.com/tajbinkhanevan"><img src="https://img.shields.io/badge/Support%20me%20on-SupportKori-FFDD00?style=flat-square" alt="Support me on SupportKori"></a>
+</p>
+
+<p align="center">
   UDM (Unified Download Manager) is a download manager and video downloader written in Rust.<br>
   It splits each file over up to 16 connections, resumes after interruptions,<br>
   and catches downloads from Chrome, Edge, Brave, Vivaldi, Opera, Firefox and Safari.<br>
