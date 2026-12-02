@@ -113,6 +113,9 @@
   "resume": {
     "message": "继续"
   },
+  "remove": {
+    "message": "删除"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

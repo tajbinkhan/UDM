@@ -113,6 +113,9 @@
   "resume": {
     "message": "Tiếp tục"
   },
+  "remove": {
+    "message": "Xóa"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

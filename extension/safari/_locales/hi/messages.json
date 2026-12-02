@@ -122,6 +122,9 @@
   "resume": {
     "message": "फिर शुरू करें"
   },
+  "remove": {
+    "message": "हटाएँ"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

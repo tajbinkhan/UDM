@@ -341,6 +341,26 @@ function clickApplies(click, now) {
   return !!click && now - click.time >= 0 && now - click.time <= CLICK_WINDOW_MS;
 }
 
+// A browser download of an address UDM took from the browser this recently
+// stays in the browser. Another download extension in the same browser, or
+// the page, may start a download again each time UDM cancels it there;
+// taking each one handed UDM the same link about once a second, for as long
+// as both ran.
+var RETAKE_WINDOW_MS = 3000;
+
+// Note in `taken` (address -> time) that `url` was taken from the browser at
+// `now`, forgetting the addresses taken before the window.
+function noteTaken(taken, url, now) {
+  for (const [u, time] of taken) if (now - time > RETAKE_WINDOW_MS) taken.delete(u);
+  taken.set(url, now);
+}
+
+// Whether `url` was taken from the browser within the window before `now`.
+function takenLately(taken, url, now) {
+  const time = taken.get(url);
+  return time !== undefined && now - time >= 0 && now - time <= RETAKE_WINDOW_MS;
+}
+
 // Decide whether UDM takes `item`, a download the browser just reported:
 // { url, referrer, filename, mime, size, key }. `key` is a held key's
 // action ("skip" or "force"), which overrides every other rule. `size` is 0 or missing when the
@@ -473,6 +493,6 @@ function videoButtonSpot(r, width, height, viewWidth, short) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { isMagnet, catchesTorrents, isTorrentFile, mediaPlugin, playerContainer, samplePoints, playerCovered, videoButtonSpot, mimeExtension, extensionOf, urlPath, hostOf, siteMatches, downloadType, captureDecision, keyAction, parseKeys, trackKey, hiddenMenuItems, linkFileName, linkDescription, forceLeavesLink, clickTaken, clickApplies, urlMatches, selectionButtonAllowed, formFileFields, heldReport, heldApplies, greyPixels, HELD_REFRESH_MS, HELD_EXPIRE_MS };
+  module.exports = { isMagnet, catchesTorrents, isTorrentFile, mediaPlugin, playerContainer, samplePoints, playerCovered, videoButtonSpot, mimeExtension, extensionOf, urlPath, hostOf, siteMatches, downloadType, captureDecision, keyAction, parseKeys, trackKey, hiddenMenuItems, linkFileName, linkDescription, forceLeavesLink, clickTaken, clickApplies, noteTaken, takenLately, RETAKE_WINDOW_MS, urlMatches, selectionButtonAllowed, formFileFields, heldReport, heldApplies, greyPixels, HELD_REFRESH_MS, HELD_EXPIRE_MS };
 
 }

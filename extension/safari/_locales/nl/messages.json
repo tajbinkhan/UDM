@@ -113,6 +113,9 @@
   "resume": {
     "message": "Hervatten"
   },
+  "remove": {
+    "message": "Verwijderen"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

@@ -113,6 +113,9 @@
   "resume": {
     "message": "Lanjutkan"
   },
+  "remove": {
+    "message": "Hapus"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

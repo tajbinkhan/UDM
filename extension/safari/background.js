@@ -44,6 +44,11 @@ const downloads = new Map();
 // id -> { url, post, filename } until they start, finish, or are handed back.
 const awaitingAck = new Map();
 const captured = new Map();
+// The addresses lately taken from the browser, with when (see noteTaken).
+const takenFromBrowser = new Map();
+// Downloads the popup asked to remove while they ran: UDM removes only a
+// stopped download, so each is removed once UDM says it stopped.
+const removeWhenStopped = new Set();
 
 // Recent requests in frames and scripts that sent a body (form
 // submissions, XMLHttpRequest and fetch), oldest first, with the Content-Type
@@ -1055,8 +1060,33 @@ function onHostMessage(msg) {
       break;
     }
   }
+  removeStopped();
   updateBadge();
   shareLinkCapture();
+}
+
+// Remove the downloads the popup asked to remove (removeDownload) that have
+// stopped since; forget those already gone.
+function removeStopped() {
+  for (const id of removeWhenStopped) {
+    const e = downloads.get(id);
+    if (e && !TERMINAL.has(e.status)) continue;
+    removeWhenStopped.delete(id);
+    if (e) send({ op: "remove", id });
+  }
+}
+
+// The popup's Remove: stop download `id` if it runs, then take it off UDM's
+// list. Its files stay.
+function removeDownload(id) {
+  const e = downloads.get(id);
+  captured.delete(id);
+  if (e && !TERMINAL.has(e.status)) {
+    removeWhenStopped.add(id);
+    send({ op: "cancel", id });
+  } else {
+    send({ op: "remove", id });
+  }
 }
 
 // A download UDM took but could not even start (the server refused it, say)
@@ -1373,6 +1403,7 @@ function takesNow(described, tabId) {
   if (!connected || !captureEnabled || skipNext || clickApplies(skipClick, Date.now())) return null;
   if (!tabCaptures(tabId) || described.key === "skip") return null;
   const refreshId = refreshWaiting;
+  if (refreshId === null && takenLately(takenFromBrowser, described.url, Date.now())) return null;
   if (refreshId === null && !captureDecision(rules, described).capture) return null;
   return { refreshId };
 }
@@ -1490,6 +1521,8 @@ async function browserDownload(item, record) {
   // rules say: the user asked for it.
   const refreshId = refreshWaiting;
   if (refreshId === null && !captureDecision(rules, described).capture) return;
+  // Started again just after UDM took it: the browser keeps this one.
+  if (refreshId === null && takenLately(takenFromBrowser, url, Date.now())) return;
 
   await takeDownload(item, url, described.filename, refreshId, true, record);
 }
@@ -1516,6 +1549,7 @@ async function takeDownload(item, url, filename, refreshId = null, guessPage = t
   }
 
   // Take it from the browser before it writes much, then hand it over.
+  noteTaken(takenFromBrowser, url, Date.now());
   bubble.hold();
   try {
     await chrome.downloads.cancel(item.id);
@@ -1554,6 +1588,7 @@ async function deliver(requestUrl, referrer, filename, post, refreshId, page, de
     return true;
   }
   awaitingAck.set(requestUrl, { post, filename });
+  noteTaken(takenFromBrowser, requestUrl, Date.now());
   const sent = await handOff(requestUrl, referrer, filename, false, post, null, page, null, details, from);
   if (!sent) {
     // The port dropped between the check and the send: give it back.
@@ -2112,8 +2147,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       break;
     case "cancel":
     case "retry":
-    case "remove":
       if (Number.isInteger(msg.id)) send({ op: msg.type, id: msg.id });
+      break;
+    case "remove":
+      if (Number.isInteger(msg.id)) removeDownload(msg.id);
       break;
     case "reconnect":
       reconnectDelay = RECONNECT_MIN_MS;

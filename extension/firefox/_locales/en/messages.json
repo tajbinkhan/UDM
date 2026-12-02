@@ -151,6 +151,10 @@
     "message": "Resume",
     "description": "Popup button on a paused download: carries on from where it stopped."
   },
+  "remove": {
+    "message": "Remove",
+    "description": "Popup button on a running or paused download: stops it and takes it off UDM's list. Its files stay."
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "description": "Popup list: how much of a download has arrived, out of its whole size. Both are sizes such as sizeMB.",
