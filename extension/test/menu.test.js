@@ -211,3 +211,31 @@ test("the popup cannot hand over a download while UDM is away", async () => {
   assert.deepEqual(w.browserCalls, [], "the browser keeps it");
   assert.deepEqual(notices(w), ["Cannot reach UDM. Is it running?"]);
 });
+
+test("the popup's Remove stops a running download before removing it", async () => {
+  const w = loadWorker();
+  w.port.onMessage.fire({ op: "hello", name: "udm-daemon", version: "x" });
+  w.port.onMessage.fire({
+    op: "downloads",
+    items: [
+      { id: 1, url: "https://dl.net/a.zip", status: "downloading", done: 5, total: 10 },
+      { id: 2, url: "https://dl.net/b.zip", status: "canceled", done: 5, total: 10 },
+    ],
+  });
+  const ops = () => w.sent.filter((m) => m.op === "cancel" || m.op === "remove").map((m) => `${m.op} ${m.id}`);
+
+  // A stopped one goes at once.
+  await w.popup({ type: "remove", id: 2 });
+  assert.deepEqual(ops(), ["remove 2"]);
+
+  // A running one is stopped first, and removed once UDM says it stopped.
+  await w.popup({ type: "remove", id: 1 });
+  assert.deepEqual(ops(), ["remove 2", "cancel 1"]);
+  w.port.onMessage.fire({ op: "progress", id: 1, url: "https://dl.net/a.zip", done: 6 });
+  assert.deepEqual(ops(), ["remove 2", "cancel 1"]);
+  w.port.onMessage.fire({ op: "canceled", id: 1, url: "https://dl.net/a.zip" });
+  assert.deepEqual(ops(), ["remove 2", "cancel 1", "remove 1"]);
+  // Only once.
+  w.port.onMessage.fire({ op: "canceled", id: 1, url: "https://dl.net/a.zip" });
+  assert.equal(ops().length, 3);
+});

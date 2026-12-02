@@ -69,7 +69,8 @@ function button(label, onClick, disabled) {
 // The popup lists only what can be paused or resumed: downloads running
 // (or queued to run) and paused ones. Pausing stops a download and keeps
 // its partial file, as Stop does in UDM's window; resuming carries on from
-// it. The rest of the list is in UDM's window.
+// it. Removing stops it and takes it off the list. The rest of the list is
+// in UDM's window.
 const RUNNING = new Set(["queued", "downloading"]);
 const PAUSED = new Set(["canceled", "interrupted"]);
 const shown = (e) => RUNNING.has(e.status) || PAUSED.has(e.status);
@@ -92,6 +93,8 @@ function row(e, connected) {
   meta.append(el("span", { className: "grow" }, e.total ? t("sizeProgress", [human(e.done), human(e.total)]) : human(e.done)));
   if (running) meta.append(button(t("pause"), () => ask({ type: "cancel", id: e.id }), !connected));
   else meta.append(button(t("resume"), () => ask({ type: "retry", id: e.id }), !connected));
+  // Stops it if it runs and takes it off UDM's list; its files stay.
+  meta.append(button(t("remove"), () => ask({ type: "remove", id: e.id }), !connected));
   li.append(meta);
   return li;
 }

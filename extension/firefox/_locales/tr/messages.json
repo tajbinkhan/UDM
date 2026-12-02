@@ -113,6 +113,9 @@
   "resume": {
     "message": "Sürdür"
   },
+  "remove": {
+    "message": "Kaldır"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

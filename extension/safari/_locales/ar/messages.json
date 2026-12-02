@@ -113,6 +113,9 @@
   "resume": {
     "message": "استئناف"
   },
+  "remove": {
+    "message": "إزالة"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

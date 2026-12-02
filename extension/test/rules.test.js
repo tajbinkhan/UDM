@@ -4,7 +4,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { isMagnet, isTorrentFile, catchesTorrents, extensionOf, siteMatches, downloadType, captureDecision, keyAction, parseKeys, trackKey, forceLeavesLink, clickApplies, urlMatches, selectionButtonAllowed } = require("../chromium/rules.js");
+const { isMagnet, isTorrentFile, catchesTorrents, extensionOf, siteMatches, downloadType, captureDecision, keyAction, parseKeys, trackKey, forceLeavesLink, clickApplies, urlMatches, selectionButtonAllowed, noteTaken, takenLately, RETAKE_WINDOW_MS } = require("../chromium/rules.js");
 
 const RULES = {
   capture_types: ["zip", "pdf", "exe", "mp4"],
@@ -105,6 +105,39 @@ test("the worker asks for the rules and applies them to browser downloads", asyn
   w.port.onMessage.fire({ op: "settings", settings: { ...RULES, capture_types: [] } });
   await w.chrome.downloads.onCreated.fire(download({ url: "https://dl.net/f.jpg" }));
   assert.equal(adds().at(-1), "https://dl.net/f.jpg");
+});
+
+test("a download started again right after UDM took it stays in the browser", async () => {
+  const w = loadWorker();
+  w.port.onMessage.fire({ op: "hello", name: "udm-daemon", version: "x" });
+  w.port.onMessage.fire({ op: "settings", settings: RULES });
+  const url = "https://dl.net/a.zip";
+  const adds = () => w.sent.filter((m) => m.op === "add" && m.url === url).length;
+
+  // Another download extension (or the page) starts the download again each
+  // time UDM takes it from the browser: UDM must not take it over and over.
+  const first = download({ url, totalBytes: 5 << 20 });
+  await w.chrome.downloads.onCreated.fire(first);
+  for (let i = 0; i < 5; i++) {
+    await w.chrome.downloads.onCreated.fire(download({ url, totalBytes: 5 << 20, byExtensionId: "rival" }));
+  }
+  assert.equal(adds(), 1);
+  assert.equal(w.browserCalls.filter((c) => c[0] === "cancel").length, 1);
+
+  // Another address is taken as before.
+  await w.chrome.downloads.onCreated.fire(download({ url: "https://dl.net/b.zip", totalBytes: 5 << 20 }));
+  assert.equal(w.sent.filter((m) => m.op === "add").length, 2);
+});
+
+test("taken lately: the same address within the window only", () => {
+  const taken = new Map();
+  noteTaken(taken, "https://a/x.zip", 1000);
+  assert.ok(takenLately(taken, "https://a/x.zip", 1000 + RETAKE_WINDOW_MS));
+  assert.ok(!takenLately(taken, "https://a/x.zip", 1001 + RETAKE_WINDOW_MS));
+  assert.ok(!takenLately(taken, "https://a/y.zip", 1500));
+  // Old entries go as new ones are noted.
+  noteTaken(taken, "https://a/y.zip", 2000 + RETAKE_WINDOW_MS);
+  assert.ok(!taken.has("https://a/x.zip"));
 });
 
 test("skip next download leaves exactly one download in the browser", async () => {

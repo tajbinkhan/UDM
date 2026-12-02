@@ -113,6 +113,9 @@
   "resume": {
     "message": "Возобновить"
   },
+  "remove": {
+    "message": "Удалить"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {

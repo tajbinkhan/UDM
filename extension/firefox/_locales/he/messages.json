@@ -122,6 +122,9 @@
   "resume": {
     "message": "המשך"
   },
+  "remove": {
+    "message": "הסר"
+  },
   "sizeProgress": {
     "message": "$DONE$ / $TOTAL$",
     "placeholders": {
