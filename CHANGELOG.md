@@ -4,6 +4,10 @@ Each release's full notes are in [`release-notes/`](release-notes/), and the sam
 [GitHub Release](https://github.com/tajbinkhan/UDM/releases). This page lists them, newest
 first. UDM was called Pullbay in version 0.4 and UIDM up to version 0.3.3.
 
+## [0.14.3](release-notes/v0.14.3.md) - 2026-12-02
+
+Patch. The extension no longer takes the same download over and over, and its popup can remove a download.
+
 ## [0.14.2](release-notes/v0.14.2.md) - 2026-11-29
 
 Patch. The extension is in the Chrome Web Store, and this version lets the store's copy connect.
