@@ -112,7 +112,7 @@ On the [Releases page](https://github.com/tajbinkhan/UDM/releases/latest), pick 
 | --- | --- |
 | **`UDM-Setup-<version>.exe`** | **On Windows and not sure? Take this one.** It installs for your user only, without administrator rights, and connects UDM to Chrome, Edge and Firefox. |
 | `UDM-<version>-windows-portable.zip` | You want to run UDM from a USB stick or without installing it. It keeps everything in its own folder ([portable mode](docs/portable.md)). |
-| `UDM-<version>-macos.dmg` | You're on a Mac (Apple Silicon or Intel). **Experimental**, not yet tried on a real Mac. Drag UDM to Applications. |
+| `UDM-<version>-macos.dmg` | You're on a Mac (Apple Silicon or Intel). **Experimental**, not yet tested thoroughly on a Mac. Drag UDM to Applications. |
 
 > [!NOTE]
 > UDM isn't code-signed yet. On Windows, SmartScreen may say *"Windows protected your PC"*:
@@ -328,8 +328,8 @@ lists every module.
 ## Status and helping out
 
 UDM is young. The engine, the window and the browser integration are solid on Windows and
-Linux. The macOS build is **experimental**. It is checked by the compiler and CI only and hasn't
-been run on a real Mac, so parts of it may not work. If you try it, please
+Linux. The macOS build is **experimental**. It passes CI and runs on a Mac, but it
+hasn't been tested thoroughly there, so parts of it may not work. If you try it, please
 [open an issue](https://github.com/tajbinkhan/UDM/issues) for anything that goes wrong.
 
 - **Not yet**: code signing (see the [code signing policy](#code-signing-policy)), and the

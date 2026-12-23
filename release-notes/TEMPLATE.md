@@ -41,4 +41,4 @@ Pick the file for your system from the list below. The
 
 The files are not code-signed yet, so Windows SmartScreen may say "Windows protected your PC" the first time. Click **More info**, then **Run anyway**. The [code signing policy](https://github.com/tajbinkhan/UDM#code-signing-policy) says how release files are built and who approves them.
 
-The macOS disk image is experimental. It builds and passes CI on macOS, but it has not been run on a real Mac yet, so please [open an issue](https://github.com/tajbinkhan/UDM/issues) for anything that goes wrong.
+The macOS disk image is experimental, so please [open an issue](https://github.com/tajbinkhan/UDM/issues) for anything that goes wrong.
