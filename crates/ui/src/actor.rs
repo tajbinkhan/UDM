@@ -1743,8 +1743,11 @@ impl Actor {
         let lang = self.lang();
         for label in wanted.difference(&self.opened.clone()) {
             match windows::open_sized(&self.app, *label, lang, windows::size(&self.state, *label)) {
-                Ok(_) => {
+                Ok(w) => {
                     self.opened.insert(*label);
+                    if windows::comes_forward(&self.state, *label) {
+                        windows::activate(&w);
+                    }
                 }
                 Err(e) => tracing::warn!(window = %label, error = %e, "a window did not open"),
             }

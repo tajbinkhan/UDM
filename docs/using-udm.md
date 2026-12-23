@@ -194,7 +194,9 @@
   once, after the virus scan, and not for a download that fails.
   It opens whenever a download starts (**Options > General** can turn that
   off), behind the program you are in, and opens even while UDM is in the
-  tray, without bringing up the main window. A download a queue starts opens
+  tray, without bringing up the main window. On macOS the window of a
+  download caught from the browser opens in front instead, as its save-as
+  dialog does. A download a queue starts opens
   its window hidden in the tray, as IDM's do. **Minimize** sends the window
   to the taskbar; **Hide** (shown while the tray icon is on) puts it in the
   tray behind a second icon, green arrows, whose menu lists the hidden
