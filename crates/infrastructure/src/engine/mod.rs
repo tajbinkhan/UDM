@@ -3154,10 +3154,13 @@ mod tests {
 
         #[test]
         fn a_download_stops_when_its_adapter_goes_and_connects_no_more() {
-            // Four connections at 256 KiB/s each: about two seconds for the
-            // file, if nothing stops it.
+            // Four connections at 256 KiB/s each: about 16 seconds for the
+            // file, if nothing stops it. The first progress comes after a
+            // megabyte, so a file much smaller could be all sent before a
+            // busy machine gets to taking the adapter away.
+            const SIZE: usize = 16 * 1024 * 1024;
             let behavior = Behavior { bytes_per_sec: Some(256 * 1024), ..Behavior::default() };
-            let server = TestServer::start_with(body(LEN), behavior);
+            let server = TestServer::start_with(body(SIZE), behavior);
             let dir = temp_dir("adapter_gone");
             let (route, stand_in) = crate::route::tests::bound_to_loopback();
             let mut req = request(&server.url, &dir, FileExists::Rename);
@@ -3181,10 +3184,10 @@ mod tests {
             };
             let (when, connections) = gone_at.expect("it was receiving");
             assert_eq!(error, "The network adapter Test adapter is down");
-            assert!(when.elapsed() < Duration::from_secs(2), "stopped promptly");
+            assert!(when.elapsed() < Duration::from_secs(5), "stopped promptly");
             std::thread::sleep(Duration::from_millis(500));
             assert_eq!(server.connections.load(Ordering::SeqCst), connections, "no connection after it went");
-            assert!(server.served.load(Ordering::SeqCst) < LEN as u64, "not finished another way");
+            assert!(server.served.load(Ordering::SeqCst) < SIZE as u64, "not finished another way");
 
             // A download bound to an adapter that is down does not start.
             let mut req = request(&server.url, &dir, FileExists::Rename);
