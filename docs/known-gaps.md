@@ -3,8 +3,7 @@
 - On macOS and Linux: the drop target and proxy configuration scripts
   (PAC and WPAD) are Windows-only; the system proxy comes from the
   `http_proxy`, `https_proxy`, `ftp_proxy`, `all_proxy` and `no_proxy`
-  variables. On macOS closing to the tray minimizes the window rather than
-  hiding it. On Linux the window closes and UDM stays in the tray; a
+  variables. On Linux the window closes and UDM stays in the tray; a
   caught download's save-as dialog or download window opens the main
   window with it.
   macOS notifications have no buttons. Passwords and saved requests are

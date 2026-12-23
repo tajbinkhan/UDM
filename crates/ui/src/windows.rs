@@ -279,9 +279,27 @@ pub fn size(state: &AppState, label: Label) -> (f64, f64) {
     }
 }
 
-/// Open the window `label`, or bring it forward when it is open.
+/// Whether window `label`, which the state just asked for, opens in front of
+/// the program the user is in and takes the keyboard: what a download sent
+/// from the browser brings up, Download File Info, the pickers and its
+/// progress window. The rest open without taking the keyboard from whatever
+/// the user is typing in, as do the windows of downloads a queue starts.
+pub fn comes_forward(state: &AppState, label: Label) -> bool {
+    match label {
+        Label::SaveAs(_) | Label::PickLinks | Label::PickVideos | Label::Gallery => true,
+        Label::Download(id) => {
+            state.table.get(id).is_some_and(|e| e.from_browser)
+                && udm_domain::queue::queue_of(&state.queues, id).is_none()
+        }
+        _ => false,
+    }
+}
+
+/// Open the window `label` in front, or bring it forward when it is open.
 pub fn open(app: &AppHandle, label: Label, lang: &'static Language) -> Result<WebviewWindow, tauri::Error> {
-    open_sized(app, label, lang, label.size())
+    let w = open_sized(app, label, lang, label.size())?;
+    activate(&w);
+    Ok(w)
 }
 
 /// Open the window `label` at `size` (before the interface size), or bring
@@ -393,6 +411,22 @@ fn page_below_title_bar(
 ) -> WebviewWindowBuilder<'_, tauri::Wry, AppHandle> {
     builder
 }
+
+/// Put `w`, just opened, in front of the other programs' windows. macOS
+/// orders a new window only among its own program's windows while another
+/// program is active, so one opened in the background stayed behind the
+/// browser until UDM was clicked in the Dock. Focusing it makes UDM the
+/// active program, and leaves its other windows where they are, minimized
+/// or hidden. Elsewhere the system places a new window as it is built.
+#[cfg(target_os = "macos")]
+pub fn activate(w: &WebviewWindow) {
+    if let Err(e) = w.set_focus() {
+        tracing::warn!(window = w.label(), error = %e, "a window did not come to the front");
+    }
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn activate(_w: &WebviewWindow) {}
 
 /// Restore `w` from the taskbar or the tray and give it the focus.
 fn bring_forward(w: &WebviewWindow) {
@@ -544,6 +578,40 @@ mod tests {
         assert!(!is_dialog(Label::Download(DownloadId::new(1))));
         assert!(!is_dialog(Label::DropTarget));
         assert!(!is_dialog(Label::Grabber));
+    }
+
+    #[test]
+    fn a_caught_downloads_windows_come_forward() {
+        use udm_application::daemon::Event;
+        use udm_domain::queue::{Queue, MAIN_QUEUE};
+        let mut s = AppState::default();
+        let hear = |s: &mut AppState, event| {
+            let at = std::time::Instant::now();
+            crate::state::apply(s, crate::state::UiMessage::Daemon { event: Box::new(event), at, unix: 0 });
+        };
+        let id = DownloadId::new(1);
+        let mut entry = crate::testing::entry(1, "a.zip", Status::Downloading, 100, 10);
+        entry.from_browser = true;
+        let list = |e: &udm_domain::download::DownloadEntry| Event::Downloads { items: vec![e.clone()] };
+        hear(&mut s, list(&entry));
+        for label in [Label::SaveAs(id), Label::Download(id), Label::PickLinks, Label::PickVideos, Label::Gallery] {
+            assert!(comes_forward(&s, label), "{label}");
+        }
+        // These may open while the user types in another program.
+        for label in [Label::Done(id), Label::DropTarget, Label::Login, Label::Download(DownloadId::new(9))] {
+            assert!(!comes_forward(&s, label), "{label}");
+        }
+        // A queue starts its downloads by itself.
+        let mut queue = Queue::new(MAIN_QUEUE, "Main queue");
+        queue.order.push(id);
+        hear(&mut s, Event::Queues { items: vec![queue] });
+        assert!(!comes_forward(&s, Label::Download(id)));
+        assert!(comes_forward(&s, Label::SaveAs(id)), "it still asks at once");
+        // One added from a script or another program is not a caught one.
+        hear(&mut s, Event::Queues { items: vec![] });
+        entry.from_browser = false;
+        hear(&mut s, list(&entry));
+        assert!(!comes_forward(&s, Label::Download(id)));
     }
 
     #[test]
