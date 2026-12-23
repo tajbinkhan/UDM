@@ -184,8 +184,8 @@ agent). Closing the password prompt installs nothing, and About says so.
 
 ## macOS
 
-The macOS build is **experimental**. It compiles and passes CI on macOS,
-but it has not been run on a real Mac yet, so parts of it may not work. If
+The macOS build is **experimental**. It passes CI and runs on a Mac,
+but it has not been tested thoroughly there, so parts of it may not work. If
 you try it, please [open an issue](https://github.com/tajbinkhan/UDM/issues)
 for anything that goes wrong.
 
