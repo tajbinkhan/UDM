@@ -156,8 +156,10 @@
   when a program asks to save its work first. Failed downloads count as
   finished, unless the queue retries them.
 - **The tray icon** keeps UDM at hand. Closing the window hides it there;
-  click the icon to bring it back. Its tooltip shows how many downloads run
-  and how fast, and its menu has **Open UDM**, **Add URL from clipboard**,
+  click the icon to bring it back. On macOS a click on UDM's Dock icon
+  brings it back too, unless a dialog or a download's window is open, which
+  comes to the front instead. The tray icon's tooltip shows how many
+  downloads run and how fast, and its menu has **Open UDM**, **Add URL from clipboard**,
   **Add batch download from clipboard**, **Pause all**, **Resume all**, **Speed limit** and **Exit**. Exit closes the
   window; downloads keep going and the daemon stops on its own once idle.
   **Pause all** stops every queued and running download, keeping its partial

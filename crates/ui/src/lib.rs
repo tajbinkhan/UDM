@@ -231,7 +231,11 @@ pub fn run(start: Start) -> Result<(), UiError> {
             _ => {}
         })
         .build(tauri::generate_context!())?;
-    app.run(|_, event| {
+    app.run(|_app, event| {
+        #[cfg(target_os = "macos")]
+        if let RunEvent::Reopen { .. } = event {
+            windows::dock_clicked(_app, &i18n::LANGUAGES[0]);
+        }
         // The last window closing does not quit: UDM stays in the tray.
         if let RunEvent::ExitRequested { api, code: None, .. } = event {
             api.prevent_exit();
