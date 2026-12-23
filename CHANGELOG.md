@@ -4,6 +4,11 @@ Each release's full notes are in [`release-notes/`](release-notes/), and the sam
 [GitHub Release](https://github.com/tajbinkhan/UDM/releases). This page lists them, newest
 first. UDM was called Pullbay in version 0.4 and UIDM up to version 0.3.3.
 
+## [0.14.5](release-notes/v0.14.5.md) - 2026-12-23
+
+Patch. On macOS, a caught download's dialog opens in front of the browser, and a click on UDM's Dock
+icon brings its window back.
+
 ## [0.14.4](release-notes/v0.14.4.md) - 2026-12-23
 
 Patch. On macOS, UDM finds ffmpeg, gallery-dl and yt-dlp installed with Homebrew or MacPorts.
