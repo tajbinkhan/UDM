@@ -46,6 +46,7 @@
 //!   as given. `directories` ignores a relative one, which would move the
 //!   files of a user who has one set.
 
+use std::ffi::OsStr;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
@@ -502,10 +503,36 @@ pub fn program_dirs() -> Vec<PathBuf> {
         }
         dirs
     }
-    #[cfg(target_os = "macos")]
-    return ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"].iter().map(PathBuf::from).collect();
-    #[cfg(all(not(windows), not(target_os = "macos")))]
-    Vec::new()
+    #[cfg(not(windows))]
+    package_dirs()
+}
+
+/// Homebrew's (Apple and Intel processors) and MacPorts' `bin` folders on
+/// macOS. None elsewhere, where package managers install onto `PATH`.
+fn package_dirs() -> Vec<PathBuf> {
+    if cfg!(target_os = "macos") {
+        ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"].iter().map(PathBuf::from).collect()
+    } else {
+        Vec::new()
+    }
+}
+
+/// The folders to look for a command-line program in (ffmpeg, yt-dlp,
+/// gallery-dl): `PATH`'s, then on macOS the package managers', since a
+/// program started from the Dock gets a `PATH` without them and would not
+/// find what `brew install` put there.
+pub fn search_dirs() -> Vec<PathBuf> {
+    search_dirs_for(std::env::var_os("PATH").as_deref())
+}
+
+fn search_dirs_for(path: Option<&OsStr>) -> Vec<PathBuf> {
+    let mut dirs: Vec<PathBuf> = path.map(|p| std::env::split_paths(p).collect()).unwrap_or_default();
+    for dir in package_dirs() {
+        if !dirs.contains(&dir) {
+            dirs.push(dir);
+        }
+    }
+    dirs
 }
 
 /// Where `installer/linux/install.sh` puts the programs: `~/.local/lib/udm`.
@@ -809,6 +836,33 @@ mod tests {
         assert_eq!(named_dir(Some(r"D:\scratch\Roaming".into())), Some(PathBuf::from(r"D:\scratch\Roaming")));
         assert_eq!(named_dir(Some("".into())), None, "an empty variable is not set");
         assert_eq!(named_dir(None), None);
+    }
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn programs_are_looked_for_in_the_package_managers_folders_too() {
+        let dirs = |path: &str| search_dirs_for(Some(OsStr::new(path)));
+        let expect = |list: &[&str]| list.iter().map(PathBuf::from).collect::<Vec<_>>();
+        assert_eq!(
+            dirs("/usr/bin:/bin"),
+            expect(&["/usr/bin", "/bin", "/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"]),
+            "started from the Dock"
+        );
+        assert_eq!(
+            dirs("/usr/local/bin:/opt/homebrew/bin:/bin"),
+            expect(&["/usr/local/bin", "/opt/homebrew/bin", "/bin", "/opt/local/bin"]),
+            "a terminal's PATH keeps its order"
+        );
+        assert_eq!(search_dirs_for(None), program_dirs());
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    #[test]
+    fn programs_are_looked_for_on_path_alone() {
+        let folders = [PathBuf::from("one"), PathBuf::from("two")];
+        let path = std::env::join_paths(&folders).unwrap();
+        assert_eq!(search_dirs_for(Some(&path)), folders);
+        assert_eq!(search_dirs_for(None), Vec::<PathBuf>::new());
     }
 
     #[cfg(target_os = "macos")]

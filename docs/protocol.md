@@ -331,7 +331,8 @@ an `http(s)` address, `depth` is 0 to 10, `max_pages` 1 to 10,000,
 `max_bytes` 1 to 2,000 MB, `delay_ms` 200 to 60,000 and `types` is not empty.
 The settings gain `clipboard_monitor`, `video_button`,
 `video_button_excluded_sites`, `ffmpeg_path` (a full path to
-`ffmpeg.exe`, or empty to look in UDM's tools folder and on `PATH`) and
+`ffmpeg.exe`, or empty to look in UDM's tools folder, on `PATH` and, on
+macOS, in Homebrew's or MacPorts' folder) and
 `ytdlp_auto_update` (update a yt-dlp UDM installed once a day).
 
 ---

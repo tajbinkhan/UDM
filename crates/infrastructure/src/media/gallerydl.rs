@@ -47,14 +47,13 @@ const MAX_ANSWER: usize = 64 * 1024 * 1024;
 /// The end of its complaints kept, in bytes.
 const MAX_STDERR: usize = 64 * 1024;
 
-/// gallery-dl: the one UDM installed, else the first on `PATH`, else
-/// next to UDM's programs.
+/// gallery-dl: the one UDM installed, else the first in
+/// `paths::search_dirs`, else next to UDM's programs.
 pub fn find() -> Option<PathBuf> {
     let name = crate::platform::exe_name("gallery-dl");
     let own = crate::paths::tools_dir();
-    let on_path = std::env::var_os("PATH").map(|p| std::env::split_paths(&p).collect::<Vec<_>>()).unwrap_or_default();
     let beside = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf));
-    own.into_iter().chain(on_path).chain(beside).map(|dir| dir.join(&name)).find(|p| p.is_file())
+    own.into_iter().chain(crate::paths::search_dirs()).chain(beside).map(|dir| dir.join(&name)).find(|p| p.is_file())
 }
 
 /// The arguments that read `url`, with the settings' `proxy`, the address
