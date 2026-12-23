@@ -426,6 +426,32 @@ pub fn show_from_tray(app: &AppHandle, lang: &'static Language) {
     }
 }
 
+/// Whether a click on UDM's Dock icon brings the main window back, given the
+/// windows on screen: when there are none. macOS brings forward the ones there
+/// are, so a dialog or a download's window opened from the tray comes to the
+/// front alone, as it opened. The drop target floats there all the time and
+/// does not count.
+#[cfg(any(target_os = "macos", test))]
+fn dock_click_shows_main(on_screen: impl IntoIterator<Item = Label>) -> bool {
+    on_screen.into_iter().all(|label| label == Label::DropTarget)
+}
+
+/// Answer a click on UDM's Dock icon, which macOS also sends when UDM is
+/// opened again from Finder or Spotlight. Closing the main window hides it,
+/// and macOS does not show a hidden window by itself. A minimized window is
+/// not on screen either.
+#[cfg(target_os = "macos")]
+pub fn dock_clicked(app: &AppHandle, lang: &'static Language) {
+    let on_screen = app
+        .webview_windows()
+        .into_iter()
+        .filter(|(_, w)| w.is_visible().unwrap_or(false))
+        .filter_map(|(label, _)| Label::parse(&label));
+    if dock_click_shows_main(on_screen) {
+        show_from_tray(app, lang);
+    }
+}
+
 /// Close the window `label`, if it is open.
 pub fn close(app: &AppHandle, label: Label) {
     if let Some(w) = app.get_webview_window(&label.to_string()) {
@@ -527,5 +553,16 @@ mod tests {
         assert!(ok("http://tauri.localhost/main.html"));
         assert!(!ok("https://example.com/"));
         assert!(!ok("file:///etc/passwd"));
+    }
+
+    #[test]
+    fn a_dock_click_shows_the_main_window_when_no_other_is_on_screen() {
+        let id = DownloadId::new(1);
+        assert!(dock_click_shows_main([]));
+        assert!(dock_click_shows_main([Label::DropTarget]), "it floats while UDM is in the tray");
+        for label in [Label::Main, Label::SaveAs(id), Label::Download(id), Label::Done(id), Label::Options] {
+            assert!(!dock_click_shows_main([label]), "{label}");
+            assert!(!dock_click_shows_main([Label::DropTarget, label]), "{label}");
+        }
     }
 }
