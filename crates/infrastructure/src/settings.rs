@@ -88,17 +88,17 @@ pub fn validate(settings: &Settings) -> Result<(), CheckError> {
 }
 
 /// ffmpeg: the one set in Options if it exists, otherwise the one UDM
-/// installed (`paths::tools_dir`), otherwise the first on `PATH`.
+/// installed (`paths::tools_dir`), otherwise the first in
+/// `paths::search_dirs`.
 pub fn ffmpeg(settings: &Settings) -> Option<PathBuf> {
     let set = settings.ffmpeg_path.trim();
     if !set.is_empty() {
         return Some(PathBuf::from(set)).filter(|p| p.is_file());
     }
-    // The one UDM installed (Options > Tools), then the PATH's.
+    // The one UDM installed (Options > Tools), then the system's.
     let own = crate::paths::tools_dir().map(|d| d.join(crate::platform::exe_name("ffmpeg")));
-    let path = std::env::var_os("PATH").map(|p| std::env::split_paths(&p).collect::<Vec<_>>()).unwrap_or_default();
     own.into_iter()
-        .chain(path.into_iter().map(|dir| dir.join(crate::platform::exe_name("ffmpeg"))))
+        .chain(crate::paths::search_dirs().into_iter().map(|dir| dir.join(crate::platform::exe_name("ffmpeg"))))
         .find(|p| p.is_file())
 }
 

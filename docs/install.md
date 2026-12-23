@@ -102,8 +102,9 @@ For streamed videos to end up as one `.mp4`, install
 [ffmpeg](https://ffmpeg.org/): **Install ffmpeg** in **Options > Tools**
 downloads the official build the yt-dlp project makes and checks it against
 its published checksum (on Windows and Linux), or put `ffmpeg.exe` on `PATH`,
-or choose it in **Options > Tools**. Without it UDM still downloads
-streams, as `.ts` files or as separate video and audio files.
+or run `brew install ffmpeg` on macOS, or choose it in **Options > Tools**.
+Without it UDM still downloads streams, as `.ts` files or as separate video
+and audio files.
 
 Videos on YouTube, Facebook, Instagram, Vimeo and the other sites
 [yt-dlp](https://github.com/yt-dlp/yt-dlp) reads need yt-dlp as well:
@@ -111,9 +112,9 @@ Videos on YouTube, Facebook, Instagram, Vimeo and the other sites
 for your system and checks it the same way, and **Keep yt-dlp up to date**
 updates it once a day. `winget install yt-dlp.yt-dlp` installs it with
 ffmpeg and Deno too, which yt-dlp uses to read YouTube's player. UDM
-finds yt-dlp in its own tools folder, on `PATH`, next to UDM's programs
-or next to ffmpeg. Restart UDM after installing it yourself, so it sees
-the new `PATH`. What the buttons download, from where, and how it is checked
+finds yt-dlp in its own tools folder, on `PATH`, in Homebrew's or MacPorts'
+folder on macOS, next to UDM's programs or next to ffmpeg. Restart UDM after
+installing it yourself, so it sees the new `PATH`. What the buttons download, from where, and how it is checked
 is in [Streams, batches and the grabber](streams-batches-and-grabber.md).
 
 To remove UDM, uninstall it from **Installed apps**. That closes UDM if it

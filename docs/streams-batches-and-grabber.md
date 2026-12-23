@@ -201,8 +201,11 @@ release is the same. `tools/tools.json`
 records each tool's release and last check. Both checksums come from the
 same release as the file, so they catch a damaged or swapped
 download, not a release the project's own account published; yt-dlp's GPG
-signature (`SHA2-256SUMS.sig`) is not checked. UDM uses a tool from its
-own folder first, then the one set in Options (ffmpeg), then `PATH`.
+signature (`SHA2-256SUMS.sig`) is not checked. UDM uses the ffmpeg set in
+Options if there is one, then a tool from its own folder, then one on `PATH`,
+then on macOS one in Homebrew's or MacPorts' folder (`/opt/homebrew/bin`,
+`/usr/local/bin`, `/opt/local/bin`), which apps started from the Dock do not
+have on their `PATH`.
 
 **HLS.** UDM reads master playlists (qualities, separate audio tracks) and
 media playlists (segments, `#EXT-X-BYTERANGE`, `#EXT-X-MAP` headers,

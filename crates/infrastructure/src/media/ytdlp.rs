@@ -106,17 +106,17 @@ pub fn supports(url: &str) -> bool {
 }
 
 /// yt-dlp: the one UDM installed (its folder build, else an older UDM's
-/// one-file program), else the first on `PATH`, else next to UDM's
-/// programs, else next to `ffmpeg`.
+/// one-file program), else the first in `paths::search_dirs`, else next to
+/// UDM's programs, else next to `ffmpeg`.
 pub fn find(ffmpeg: Option<&Path>) -> Option<PathBuf> {
     let name = crate::platform::exe_name("yt-dlp");
     let own = crate::paths::tools_dir().map(|dir| crate::video_tools::program_in(&dir, "yt-dlp"));
-    let on_path = std::env::var_os("PATH").map(|p| std::env::split_paths(&p).collect::<Vec<_>>()).unwrap_or_default();
     let beside = [
         std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)),
         ffmpeg.and_then(|f| f.parent().map(Path::to_path_buf)),
     ];
-    let elsewhere = on_path.into_iter().chain(beside.into_iter().flatten()).map(|dir| dir.join(&name));
+    let dirs = crate::paths::search_dirs();
+    let elsewhere = dirs.into_iter().chain(beside.into_iter().flatten()).map(|dir| dir.join(&name));
     own.into_iter().chain(elsewhere).find(|p| p.is_file())
 }
 
@@ -130,11 +130,15 @@ fn common_args(cmd: &mut Command, proxy: Option<&str>, source: Option<IpAddr>) {
     // on Windows drops letters it cannot spell: the finished file's path it
     // prints for a title in Korean would name no file.
     cmd.args(["--encoding", "utf-8"]);
-    let on_path = |name: &str| {
-        std::env::var_os("PATH")
-            .is_some_and(|p| std::env::split_paths(&p).any(|d| d.join(crate::platform::exe_name(name)).is_file()))
-    };
-    if !on_path("deno") && on_path("node") {
+    let dirs = crate::paths::search_dirs();
+    let found = |name: &str| dirs.iter().any(|d| d.join(crate::platform::exe_name(name)).is_file());
+    // yt-dlp looks for the runtime on its own `PATH`, which on macOS lacks
+    // the package managers' folders unless it is given them.
+    #[cfg(target_os = "macos")]
+    if let Ok(path) = std::env::join_paths(&dirs) {
+        cmd.env("PATH", path);
+    }
+    if !found("deno") && found("node") {
         cmd.args(["--js-runtimes", "node"]);
     }
     if let Some(proxy) = proxy {
